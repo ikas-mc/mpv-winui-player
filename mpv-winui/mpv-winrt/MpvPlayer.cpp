@@ -952,17 +952,17 @@ namespace winrt::mpv_winrt::implementation
         return expanded;
     }
 
-    winrt::hstring MpvPlayer::GetWatchLaterFolderPath()
+    winrt::hstring MpvPlayer::WatchLaterFolderPath()
     {
         return GetHStringProperty("current-watch-later-dir");
     }
 
-    bool MpvPlayer::SaveWatchHistory()
+    bool MpvPlayer::IsWatchHistorySaved()
     {
         return GetFlagProperty("save-watch-history", false);
     }
 
-    winrt::hstring MpvPlayer::GetCurrentPath()
+    winrt::hstring MpvPlayer::CurrentPath()
     {
         return GetHStringProperty("path");
     }
@@ -1013,7 +1013,28 @@ namespace winrt::mpv_winrt::implementation
         {
             value = 100;
         }
-        SetDoubleProperty("volume", value);
+        mpv_set_property(m_mpv, "volume", MPV_FORMAT_DOUBLE, &value);
+    }
+
+    void MpvPlayer::SetVolume(double value)
+    {
+        if (!m_mpv)
+        {
+            return;
+        }
+
+        if (value < 0)
+        {
+            value = 0;
+        }
+        if (value > 100)
+        {
+            value = 100;
+        }
+
+        const std::string valueArg = std::to_string(value);
+        const char* args[] = {"osd-auto", "set", "volume", valueArg.c_str(), nullptr};
+        mpv_command(m_mpv, args);
     }
 
     bool MpvPlayer::IsMuted()
@@ -1031,7 +1052,18 @@ namespace winrt::mpv_winrt::implementation
         {
             return;
         }
-        SetStringProperty("mute", value ? "yes" : "no");
+        mpv_set_property_string(m_mpv, "mute", value ? "yes" : "no");
+    }
+
+    void MpvPlayer::SetMuted(bool value)
+    {
+        if (!m_mpv)
+        {
+            return;
+        }
+
+        const char* args[] = {"osd-auto", "set", "mute", value ? "yes" : "no", nullptr};
+        mpv_command(m_mpv, args);
     }
 
     double MpvPlayer::Position()
@@ -1049,7 +1081,31 @@ namespace winrt::mpv_winrt::implementation
         {
             return;
         }
-        SetDoubleProperty("time-pos", value);
+        mpv_set_property(m_mpv, "time-pos", MPV_FORMAT_DOUBLE, &value);
+    }
+
+    void MpvPlayer::Seek(double seconds)
+    {
+        if (!m_mpv)
+        {
+            return;
+        }
+
+        const std::string secondsArg = std::to_string(seconds);
+        const char* args[] = {"osd-auto", "seek", secondsArg.c_str(), nullptr};
+        mpv_command(m_mpv, args);
+    }
+
+    void MpvPlayer::SeekTo(double seconds)
+    {
+        if (!m_mpv)
+        {
+            return;
+        }
+
+        const std::string secondsArg = std::to_string(seconds);
+        const char* args[] = {"osd-auto", "seek", secondsArg.c_str(), "absolute+exact", nullptr};
+        mpv_command(m_mpv, args);
     }
 
     double MpvPlayer::Duration()
@@ -1077,7 +1133,20 @@ namespace winrt::mpv_winrt::implementation
             return;
         }
 
-        SetInt64Property("vid", value);
+        int64_t track = value;
+        mpv_set_property(m_mpv, "vid", MPV_FORMAT_INT64, &track);
+    }
+
+    void MpvPlayer::SetCurrentVideoTrack(int32_t value)
+    {
+        if (!m_mpv)
+        {
+            return;
+        }
+
+        const std::string valueArg = std::to_string(value);
+        const char* args[] = {"osd-auto", "set", "vid", valueArg.c_str(), nullptr};
+        mpv_command(m_mpv, args);
     }
 
     int32_t MpvPlayer::CurrentAudioTrack()
@@ -1097,7 +1166,20 @@ namespace winrt::mpv_winrt::implementation
             return;
         }
 
-        SetInt64Property("aid", value);
+        int64_t track = value;
+        mpv_set_property(m_mpv, "aid", MPV_FORMAT_INT64, &track);
+    }
+
+    void MpvPlayer::SetCurrentAudioTrack(int32_t value)
+    {
+        if (!m_mpv)
+        {
+            return;
+        }
+
+        const std::string valueArg = std::to_string(value);
+        const char* args[] = {"osd-auto", "set", "aid", valueArg.c_str(), nullptr};
+        mpv_command(m_mpv, args);
     }
 
     int32_t MpvPlayer::CurrentSubtitleTrack()
@@ -1118,12 +1200,25 @@ namespace winrt::mpv_winrt::implementation
         }
         if (value <= 0)
         {
-            SetStringProperty("sid", "no");
+            mpv_set_property_string(m_mpv, "sid", "no");
         }
         else
         {
-            SetInt64Property("sid", value);
+            int64_t track = value;
+            mpv_set_property(m_mpv, "sid", MPV_FORMAT_INT64, &track);
         }
+    }
+
+    void MpvPlayer::SetCurrentSubtitleTrack(int32_t value)
+    {
+        if (!m_mpv)
+        {
+            return;
+        }
+
+        const std::string valueArg = value <= 0 ? "no" : std::to_string(value);
+        const char* args[] = {"osd-auto", "set", "sid", valueArg.c_str(), nullptr};
+        mpv_command(m_mpv, args);
     }
 
     int32_t MpvPlayer::CurrentSecondSubtitleTrack()
@@ -1144,12 +1239,25 @@ namespace winrt::mpv_winrt::implementation
         }
         if (value <= 0)
         {
-            SetStringProperty("secondary-sid", "no");
+            mpv_set_property_string(m_mpv, "secondary-sid", "no");
         }
         else
         {
-            SetInt64Property("secondary-sid", value);
+            int64_t track = value;
+            mpv_set_property(m_mpv, "secondary-sid", MPV_FORMAT_INT64, &track);
         }
+    }
+
+    void MpvPlayer::SetCurrentSecondSubtitleTrack(int32_t value)
+    {
+        if (!m_mpv)
+        {
+            return;
+        }
+
+        const std::string valueArg = value <= 0 ? "no" : std::to_string(value);
+        const char* args[] = {"osd-auto", "set", "secondary-sid", valueArg.c_str(), nullptr};
+        mpv_command(m_mpv, args);
     }
 
     void MpvPlayer::AddSubtitle(hstring const& url, bool const& selected, hstring const& title)
@@ -1180,7 +1288,19 @@ namespace winrt::mpv_winrt::implementation
         {
             return;
         }
-        SetDoubleProperty("speed", value);
+        mpv_set_property(m_mpv, "speed", MPV_FORMAT_DOUBLE, &value);
+    }
+
+    void MpvPlayer::SetPlaybackSpeed(double value)
+    {
+        if (!m_mpv)
+        {
+            return;
+        }
+
+        const std::string valueArg = std::to_string(value);
+        const char* args[] = {"osd-auto", "set", "speed", valueArg.c_str(), nullptr};
+        mpv_command(m_mpv, args);
     }
 
     bool MpvPlayer::LoopFile()
@@ -1200,7 +1320,28 @@ namespace winrt::mpv_winrt::implementation
             return;
         }
 
-        SetStringProperty("loop-file", enabled ? "inf" : "no");
+        mpv_set_property_string(m_mpv, "loop-file", enabled ? "inf" : "no");
+    }
+
+    void MpvPlayer::SetLoopFile(bool enabled)
+    {
+        if (!m_mpv)
+        {
+            return;
+        }
+
+        const char* args[] = {"osd-auto", "set", "loop-file", enabled ? "inf" : "no", nullptr};
+        mpv_command(m_mpv, args);
+    }
+
+    void MpvPlayer::LoopPlaylist(bool enabled)
+    {
+        if (!m_mpv)
+        {
+            return;
+        }
+
+        mpv_set_property_string(m_mpv, "loop-playlist", enabled ? "inf" : "no");
     }
 
     void MpvPlayer::SetLoopPlaylist(bool enabled)
@@ -1210,7 +1351,8 @@ namespace winrt::mpv_winrt::implementation
             return;
         }
 
-        SetStringProperty("loop-playlist", enabled ? "inf" : "no");
+        const char* args[] = {"osd-auto", "set", "loop-playlist", enabled ? "inf" : "no", nullptr};
+        mpv_command(m_mpv, args);
     }
 
     bool MpvPlayer::LoopPlaylist()
@@ -1223,17 +1365,25 @@ namespace winrt::mpv_winrt::implementation
         return !IsStringPropertyEqual("loop-playlist", "no");
     }
 
+    void MpvPlayer::Shuffle(bool enabled)
+    {
+        if (!m_mpv)
+        {
+            return;
+        }
+
+        mpv_set_property_string(m_mpv, "shuffle", enabled ? "yes" : "no");
+    }
+
     void MpvPlayer::SetShuffle(bool enabled)
     {
         if (!m_mpv)
         {
             return;
         }
-        // TODO
-        // const char* args[] = { "playlist-shuffle", nullptr };
-        //
-        // mpv_command(m_mpv, args);
-        SetStringProperty("shuffle", enabled ? "yes" : "no");
+
+        const char* args[] = {"osd-auto", "set", "shuffle", enabled ? "yes" : "no", nullptr};
+        mpv_command(m_mpv, args);
     }
 
     bool MpvPlayer::Shuffle()
@@ -1310,8 +1460,9 @@ namespace winrt::mpv_winrt::implementation
             return;
         }
 
-        std::string aspectRatio = to_string(ratio);
-        SetStringProperty("video-aspect-override", aspectRatio);
+        const std::string aspectRatio = to_string(ratio);
+        const char* args[] = {"osd-auto", "set", "video-aspect-override", aspectRatio.c_str(), nullptr};
+        mpv_command(m_mpv, args);
     }
 
     void MpvPlayer::SetHoverSec(double sec)
@@ -1985,7 +2136,13 @@ namespace winrt::mpv_winrt::implementation
 
     void MpvPlayer::Edition(int32_t value)
     {
-        SetInt64Property("edition", value);
+        if (!m_mpv)
+        {
+            return;
+        }
+
+        int64_t edition = value;
+        mpv_set_property(m_mpv, "edition", MPV_FORMAT_INT64, &edition);
     }
 
     winrt::hstring MpvPlayer::GetDiscPath(winrt::mpv_winrt::DiscType type)
@@ -2147,7 +2304,7 @@ namespace winrt::mpv_winrt::implementation
         return extensions.GetView();
     }
 
-    winrt::hstring MpvPlayer::GetVersion()
+    winrt::hstring MpvPlayer::Version()
     {
         return GetHStringProperty("mpv-version");
     }

@@ -183,7 +183,7 @@ public sealed partial class PlayerControl : Control
                     UpdateChapters(false);
                     UpdateShuffleButtonUI();
                     UpdateRepeatButtonUI();
-                    UpdatePlayPauseUI(value.IsPaused(), false);
+                    UpdatePlayPauseUI(value.IsPaused, false);
                     RestoreErrorText();
                     UpdatePlaybackStatusUI(false);
                 }
@@ -256,7 +256,7 @@ public sealed partial class PlayerControl : Control
         UpdateRepeatButtonUI();
         if (_mediaPlayer is { } player)
         {
-            UpdatePlayPauseUI(player.IsPaused(), false);
+            UpdatePlayPauseUI(player.IsPaused, false);
         }
         UpdatePlaybackStatusUI(false);
         RestoreErrorText();
@@ -549,7 +549,7 @@ public sealed partial class PlayerControl : Control
         UpdateRepeatButtonUI();
         if (_mediaPlayer is { } player)
         {
-            UpdatePlayPauseUI(player.IsPaused(), false);
+            UpdatePlayPauseUI(player.IsPaused, false);
         }
         UpdatePlaybackStatusUI(false);
         RestoreErrorText();
@@ -684,7 +684,7 @@ public sealed partial class PlayerControl : Control
             try
             {
                 trackSelector.SecondSubTrackSelected -= TrackSelectorControl_SecondSubTrackSelected;
-                trackSelector.LoadSecondSubtitleTracks(player.GetSubtitleTracks() ?? [], _mediaPlayer?.CurrentSecondSubtitleTrack() ?? -1, AppContext.AppLang.Off);
+                trackSelector.LoadSecondSubtitleTracks(player.GetSubtitleTracks() ?? [], _mediaPlayer?.CurrentSecondSubtitleTrack ?? -1, AppContext.AppLang.Off);
                 trackSelector.SecondSubTrackSelected += TrackSelectorControl_SecondSubTrackSelected;
                 trackSelector.SetSecondSubVisibility(true);
             }
@@ -697,22 +697,22 @@ public sealed partial class PlayerControl : Control
 
     private void TrackSelectorControl_VideoTrackSelected(object? sender, int trackIndex)
     {
-        _mediaPlayer?.CurrentVideoTrack(trackIndex);
+        _mediaPlayer?.SetCurrentVideoTrack(trackIndex);
     }
 
     private void TrackSelectorControl_SubtitleTrackSelected(object? sender, int trackIndex)
     {
-        _mediaPlayer?.CurrentSubtitleTrack(trackIndex);
+        _mediaPlayer?.SetCurrentSubtitleTrack(trackIndex);
     }
 
     private void TrackSelectorControl_AudioTrackSelected(object? sender, int trackIndex)
     {
-        _mediaPlayer?.CurrentAudioTrack(trackIndex);
+        _mediaPlayer?.SetCurrentAudioTrack(trackIndex);
     }
 
     private void TrackSelectorControl_SecondSubTrackSelected(object? sender, int trackIndex)
     {
-        _mediaPlayer?.CurrentSecondSubtitleTrack(trackIndex);
+        _mediaPlayer?.SetCurrentSecondSubtitleTrack(trackIndex);
     }
 
     private void StopButton_Click(object sender, RoutedEventArgs e)
@@ -726,7 +726,7 @@ public sealed partial class PlayerControl : Control
         {
             if (double.TryParse(tag, out double speed) && speed >= 0)
             {
-                player.PlaybackSpeed(speed);
+                player.SetPlaybackSpeed(speed);
             }
         }
     }
@@ -744,18 +744,12 @@ public sealed partial class PlayerControl : Control
 
     public void Forward()
     {
-        if (_mediaPlayer is { } player)
-        {
-            player.Position(player.Position() + 30);
-        }
+        _mediaPlayer?.Seek(30);
     }
 
     public void Backward()
     {
-        if (_mediaPlayer is { } player)
-        {
-            player.Position(player.Position() - 10);
-        }
+        _mediaPlayer?.Seek(-10);
     }
 
     private void PlaybackSession_PlaybackStateChanged(PlaybackStateChangedEventArgs args)
@@ -788,8 +782,8 @@ public sealed partial class PlayerControl : Control
     private void MediaPlayer_FileLoaded()
     {
         _hasError = false;
-        var duration = _mediaPlayer?.Duration();
-        var isPaused = _mediaPlayer?.IsPaused();
+        var duration = _mediaPlayer?.Duration;
+        var isPaused = _mediaPlayer?.IsPaused;
         if (duration != null)
         {
             DispatcherQueue.RunAsync(() =>
@@ -830,7 +824,7 @@ public sealed partial class PlayerControl : Control
     {
         if (_mediaPlayer is { } player)
         {
-            var isPaused = player.IsPaused();
+            var isPaused = player.IsPaused;
             DispatcherQueue.RunAsync(() =>
             {
                 _isBuffering = false;
@@ -866,7 +860,7 @@ public sealed partial class PlayerControl : Control
     {
         if (!hide && _mediaPlayer is { } player)
         {
-            double duration = player.Duration();
+            double duration = player.Duration;
             var ticks = player.GetChapters()
                 .Select(c => c.Time)
                 .Where(t => t > 0 && (duration <= 0 || t < duration))
@@ -923,7 +917,7 @@ public sealed partial class PlayerControl : Control
     {
         if (_mediaPlayer is { } player)
         {
-            if (!player.IsPaused())
+            if (!player.IsPaused)
             {
                 player.Pause();
             }
@@ -941,7 +935,7 @@ public sealed partial class PlayerControl : Control
             //TODO 
             if (_volumeSliderContainer?.Visibility == Visibility.Visible)
             {
-                player.IsMuted(!player.IsMuted());
+                player.SetMuted(!player.IsMuted);
                 UpdateVolumeUI(true);
             }
             else
@@ -993,7 +987,7 @@ public sealed partial class PlayerControl : Control
     {
         if (_mediaPlayer is { } player)
         {
-            if (player.Shuffle())
+            if (player.Shuffle)
             {
                 player.SetShuffle(false);
             }
@@ -1012,13 +1006,13 @@ public sealed partial class PlayerControl : Control
     {
         if (!_isInScrubMode)
         {
-            _mediaPlayer?.Position(e.NewValue);
+            _mediaPlayer?.SeekTo(e.NewValue);
         }
     }
 
     private void OnVolumeSliderValueChanged(object sender, double value)
     {
-        _mediaPlayer?.Volume(value);
+        _mediaPlayer?.SetVolume(value);
     }
 
     private void OnPositionUpdateTimerTick(object? sender, object e)
@@ -1030,8 +1024,8 @@ public sealed partial class PlayerControl : Control
     {
         if (_mediaPlayer is { } player)
         {
-            var position = player.Position();
-            var duration = player.Duration();
+            var position = player.Position;
+            var duration = player.Duration;
             if (position >= 0 && duration >= 0)
             {
                 UpdateProgressSliderValue(position, duration);
@@ -1147,7 +1141,7 @@ public sealed partial class PlayerControl : Control
 
     private void UpdateShuffleButtonUI()
     {
-        var stateName = _mediaPlayer?.Shuffle() switch
+        var stateName = _mediaPlayer?.Shuffle switch
         {
             true => "ShuffleState",
             _ => "ShuffleNoneState",
@@ -1188,13 +1182,13 @@ public sealed partial class PlayerControl : Control
     {
         if (_mediaPlayer is { } player)
         {
-            if (player.IsMuted())
+            if (player.IsMuted)
             {
                 VisualStateManager.GoToState(this, "MuteState", useTransitions);
             }
             else
             {
-                switch (player.Volume())
+                switch (player.Volume)
                 {
                     case < 0.01:
                         VisualStateManager.GoToState(this, "VolumeState0", useTransitions);
@@ -1217,7 +1211,7 @@ public sealed partial class PlayerControl : Control
     {
         if (_mediaPlayer is { } player)
         {
-            _volumeSlider?.Value2 = player.Volume();
+            _volumeSlider?.Value2 = player.Volume;
             UpdateVolumeUI(false);
         }
     }
@@ -1293,7 +1287,7 @@ public sealed partial class PlayerControl : Control
             {
                 var point = e.GetCurrentPoint(progressSlider);
                 var fraction = point.Position.X / width;
-                var hoverSec = Math.Max(0, fraction * player.Duration());
+                var hoverSec = Math.Max(0, fraction * player.Duration);
 
                 PreviewUpdateRequested?.Invoke(this, (hoverSec, point.Position.X, 0D));
             }
@@ -1316,16 +1310,16 @@ public sealed partial class PlayerControl : Control
         {
             if (_mediaPlayer is { } player)
             {
-                var volume = player.Volume();
+                var volume = player.Volume;
                 var delta = e.GetCurrentPoint(element).Properties.MouseWheelDelta;
 
                 if (delta > 0)
                 {
-                    player.Volume(Math.Min(volume + 2, 100));
+                    player.SetVolume(Math.Min(volume + 2, 100));
                 }
                 else if (delta < 0)
                 {
-                    player.Volume(Math.Max(volume - 2, 0));
+                    player.SetVolume(Math.Max(volume - 2, 0));
                 }
             }
         }

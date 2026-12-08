@@ -66,7 +66,7 @@ namespace mpv_winrt
 		void Pause();
 		void Stop();
 		void TogglePlayPause();
-		Boolean IsPaused();
+		Boolean IsPaused { get; };
 
 		void Command(Windows.Foundation.Collections.IVector<String> args);
 		void CommandString(String cmd);
@@ -79,39 +79,40 @@ namespace mpv_winrt
 		void PlaylistShuffle();
 
 		String GetWatchHistoryPath();
-		String GetWatchLaterFolderPath();
-		Boolean SaveWatchHistory();
-		String GetCurrentPath();
+		String WatchLaterFolderPath { get; };
+		Boolean IsWatchHistorySaved { get; };
+		String CurrentPath { get; };
 
-		Double Volume();
-		void Volume(Double value);
-		Boolean IsMuted();
-		void IsMuted(Boolean value);
+		Double Volume;
+		void SetVolume(Double value);
+		Boolean IsMuted;
+		void SetMuted(Boolean value);
 
-		Double Position();
-		void Position(Double value);
-		Double Duration();
+		Double Position;
+		void Seek(Double seconds);
+		void SeekTo(Double seconds);
+		Double Duration { get; };
 
-		Int32 CurrentVideoTrack();
-		void CurrentVideoTrack(Int32 value);
-		Int32 CurrentAudioTrack();
-		void CurrentAudioTrack(Int32 value);
-		Int32 CurrentSubtitleTrack();
-		void CurrentSubtitleTrack(Int32 value);
-		Int32 CurrentSecondSubtitleTrack();
-		void CurrentSecondSubtitleTrack(Int32 value);
+		Int32 CurrentVideoTrack;
+		void SetCurrentVideoTrack(Int32 value);
+		Int32 CurrentAudioTrack;
+		void SetCurrentAudioTrack(Int32 value);
+		Int32 CurrentSubtitleTrack;
+		void SetCurrentSubtitleTrack(Int32 value);
+		Int32 CurrentSecondSubtitleTrack;
+		void SetCurrentSecondSubtitleTrack(Int32 value);
 
 		void AddSubtitle(String url, Boolean selected, String title);
 
-		Double PlaybackSpeed();
-		void PlaybackSpeed(Double value);
+		Double PlaybackSpeed;
+		void SetPlaybackSpeed(Double value);
 
-		Boolean LoopFile();
-		void LoopFile(Boolean enabled);
+		Boolean LoopFile;
+		void SetLoopFile(Boolean enabled);
+		Boolean LoopPlaylist;
 		void SetLoopPlaylist(Boolean enabled);
-		Boolean LoopPlaylist();
+		Boolean Shuffle;
 		void SetShuffle(Boolean enabled);
-		Boolean Shuffle();
 
 		void SetAspectRatio(String ratio);
 
@@ -128,16 +129,15 @@ namespace mpv_winrt
 		Windows.Foundation.Collections.IVectorView<MpvEdition> GetEditions();
 		Windows.Foundation.Collections.IVectorView<MpvAudioDevice> GetAudioDevices();
 		Windows.Foundation.Collections.IVectorView<MpvProfile> GetProfiles();
-		Int32 CurrentChapter();
-		Int32 Edition();
-		void Edition(Int32 value);
-		Int32 CurrentEdition();
+		Int32 CurrentChapter { get; };
+		Int32 Edition;
+		Int32 CurrentEdition { get; };
 		String GetDiscPath(DiscType type);
 		void SetDiscPath(DiscType type, String path);
 
 		Windows.Foundation.Collections.IVectorView<MpvMenuItem> GetMenu();
 		Windows.Foundation.Collections.IVectorView<String> GetSubtitleExtensions();
-		String GetVersion();
+		String Version { get; };
 
 		event FileStartedEventHandler FileStarted;
 		event FileLoadedEventHandler FileLoaded;

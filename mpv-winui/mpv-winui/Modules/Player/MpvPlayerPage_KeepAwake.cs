@@ -37,7 +37,7 @@ namespace mpv_winui.Modules.Player
 
         private void MpvPlayerPage_FileLoaded()
         {
-            if (_mediaPlayer.IsPaused())
+            if (_mediaPlayer.IsPaused)
             {
                 StopKeepDisplayAwake();
             }

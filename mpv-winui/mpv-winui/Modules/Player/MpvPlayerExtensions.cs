@@ -44,12 +44,12 @@ namespace mpv_winui.Modules.Player
 
         public static RepeatState GetRepeatState(this MpvPlayer player)
         {
-            if (player.LoopFile())
+            if (player.LoopFile)
             {
                 return RepeatState.One;
             }
 
-            if (player.LoopPlaylist())
+            if (player.LoopPlaylist)
             {
                 return RepeatState.All;
             }
@@ -59,8 +59,16 @@ namespace mpv_winui.Modules.Player
 
         public static void SetRepeatState(this MpvPlayer player, RepeatState state)
         {
-            player.LoopFile(state == RepeatState.One);
-            player.SetLoopPlaylist(state == RepeatState.All);
+            if (state == RepeatState.One)
+            {
+                player.LoopPlaylist = false;
+                player.SetLoopFile(true);
+            }
+            else
+            {
+                player.LoopFile = false;
+                player.SetLoopPlaylist(state == RepeatState.All);
+            }
         }
 
         public static void Open(this MpvPlayer player, FileItem file, OpenMode action = OpenMode.Replace)
