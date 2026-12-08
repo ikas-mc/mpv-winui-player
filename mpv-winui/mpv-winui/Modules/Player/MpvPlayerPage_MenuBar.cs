@@ -288,7 +288,7 @@ namespace mpv_winui.Modules.Player
         {
             if (App.Window is MainWindow window)
             {
-                window.OpenMediaInfoWindow(_mediaPlayer?.GetCurrentPath());
+                window.OpenMediaInfoWindow(_mediaPlayer?.CurrentPath);
             }
         }
 
@@ -314,7 +314,7 @@ namespace mpv_winui.Modules.Player
             var dialog = new ContentDialog
             {
                 Title = AppContext.AppLang.About,
-                Content = AboutControl.Create(_mediaPlayer?.GetVersion()),
+                Content = AboutControl.Create(_mediaPlayer?.Version),
                 CloseButtonText = AppContext.AppLang.Close,
                 XamlRoot = XamlRoot
             };

@@ -81,38 +81,50 @@ namespace winrt::mpv_winrt::implementation
         void PlaylistShuffle();
 
         winrt::hstring GetWatchHistoryPath();
-        winrt::hstring GetWatchLaterFolderPath();
-        bool SaveWatchHistory();
-        winrt::hstring GetCurrentPath();
+        winrt::hstring WatchLaterFolderPath();
+        bool IsWatchHistorySaved();
+        winrt::hstring CurrentPath();
 
         double Volume();
         void Volume(double value);
+        void SetVolume(double value);
         bool IsMuted();
         void IsMuted(bool value);
+        void SetMuted(bool value);
 
         double Position();
         void Position(double value);
+        void Seek(double seconds);
+        void SeekTo(double seconds);
         double Duration();
 
         int32_t CurrentVideoTrack();
         void CurrentVideoTrack(int32_t value);
+        void SetCurrentVideoTrack(int32_t value);
         int32_t CurrentAudioTrack();
         void CurrentAudioTrack(int32_t value);
+        void SetCurrentAudioTrack(int32_t value);
         int32_t CurrentSubtitleTrack();
         void CurrentSubtitleTrack(int32_t value);
+        void SetCurrentSubtitleTrack(int32_t value);
         int32_t CurrentSecondSubtitleTrack();
         void CurrentSecondSubtitleTrack(int32_t value);
+        void SetCurrentSecondSubtitleTrack(int32_t value);
         void AddSubtitle(hstring const& url, bool const& selected, hstring const& title);
 
         double PlaybackSpeed();
         void PlaybackSpeed(double value);
+        void SetPlaybackSpeed(double value);
 
         bool LoopFile();
         void LoopFile(bool enabled);
-        void SetLoopPlaylist(bool enabled);
+        void SetLoopFile(bool enabled);
         bool LoopPlaylist();
-        void SetShuffle(bool enabled);
+        void LoopPlaylist(bool enabled);
+        void SetLoopPlaylist(bool enabled);
         bool Shuffle();
+        void Shuffle(bool enabled);
+        void SetShuffle(bool enabled);
 
         void SetAspectRatio(hstring const& ratio);
 
@@ -138,7 +150,7 @@ namespace winrt::mpv_winrt::implementation
 
         winrt::Windows::Foundation::Collections::IVectorView<winrt::mpv_winrt::MpvMenuItem> GetMenu();
         winrt::Windows::Foundation::Collections::IVectorView<winrt::hstring> GetSubtitleExtensions();
-        winrt::hstring GetVersion();
+        winrt::hstring Version();
 
         winrt::event_token FileStarted(winrt::mpv_winrt::FileStartedEventHandler const& handler);
         void FileStarted(winrt::event_token const& token) noexcept;

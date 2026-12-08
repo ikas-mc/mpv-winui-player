@@ -16,16 +16,16 @@ namespace mpv_winui.Modules.Player.PlayerControl
         {
             this.InitializeComponent();
             _player.SetTarget(player);
-            VolumeSlider.Value = player.Volume();
-            UpdateVolumeIcon(player.IsMuted(), player.Volume());
+            VolumeSlider.Value = player.Volume;
+            UpdateVolumeIcon(player.IsMuted, player.Volume);
         }
 
         private void MuteButton_Click(object sender, RoutedEventArgs e)
         {
             if (_player.TryGetTarget(out var player))
             {
-                player.IsMuted(!player.IsMuted());
-                UpdateVolumeIcon(player.IsMuted(), player.Volume());
+                player.SetMuted(!player.IsMuted);
+                UpdateVolumeIcon(player.IsMuted, player.Volume);
             }
         }
 
@@ -33,8 +33,8 @@ namespace mpv_winui.Modules.Player.PlayerControl
         {
             if (_player.TryGetTarget(out var player))
             {
-                player.Volume(e.NewValue);
-                UpdateVolumeIcon(player.IsMuted(), e.NewValue);
+                player.SetVolume(e.NewValue);
+                UpdateVolumeIcon(player.IsMuted, e.NewValue);
             }
         }
 

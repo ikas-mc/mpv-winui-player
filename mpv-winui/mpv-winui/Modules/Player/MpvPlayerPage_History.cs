@@ -8,12 +8,12 @@ namespace mpv_winui.Modules.Player
     {
         private async Task ShowWatchHistoryDialogAsync()
         {
-            await WatchHistoryDialog.ShowAsync(XamlRoot, _mediaPlayer.GetWatchHistoryPath(), _mediaPlayer.SaveWatchHistory(), OnException, _logger, WatchHistoryControl_ItemClick);
+            await WatchHistoryDialog.ShowAsync(XamlRoot, _mediaPlayer.GetWatchHistoryPath(), _mediaPlayer.IsWatchHistorySaved, OnException, _logger, WatchHistoryControl_ItemClick);
         }
 
         private async Task ShowWatchLaterDialogAsync()
         {
-            await WatchLaterDialog.ShowAsync(XamlRoot, _mediaPlayer.GetWatchLaterFolderPath(), OnException, _logger, WatchLaterControl_ItemClick);
+            await WatchLaterDialog.ShowAsync(XamlRoot, _mediaPlayer.WatchLaterFolderPath, OnException, _logger, WatchLaterControl_ItemClick);
         }
 
         private void WatchHistoryControl_ItemClick(string path)

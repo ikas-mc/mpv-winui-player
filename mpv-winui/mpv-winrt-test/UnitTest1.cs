@@ -13,7 +13,7 @@ namespace mpv_winrt_test
             MpvPlayer mpvPlayer = new();
             mpvPlayer.Initialize("", 1, 1, volume, DisplayColorKind.SDR, 60);
 
-            Assert.That(mpvPlayer.Volume(), Is.EqualTo(volume));
+            Assert.That(mpvPlayer.Volume, Is.EqualTo(volume));
         }
     }
 }

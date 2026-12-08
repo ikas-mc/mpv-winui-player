@@ -34,7 +34,7 @@ namespace mpv_winui.Modules.Player
                 return;
             }
 
-            var path = _mediaPlayer.GetCurrentPath();
+            var path = _mediaPlayer.CurrentPath;
             if (string.IsNullOrEmpty(path))
             {
                 return;
@@ -55,8 +55,8 @@ namespace mpv_winui.Modules.Player
                 discPath = string.Empty;
             }
 
-            var currentEdition = _mediaPlayer.CurrentEdition();
-            var currentVideoTrack = _mediaPlayer.CurrentVideoTrack();
+            var currentEdition = _mediaPlayer.CurrentEdition;
+            var currentVideoTrack = _mediaPlayer.CurrentVideoTrack;
 
             var point = PlayerControl.TransformSliderPoint(PlayerView, args.X, args.Y);
             if (_logger.IsDebugEnabled)
