@@ -13,6 +13,8 @@ namespace mpv_winui.Modules.Language
 {
     public sealed partial class LanguageSettingControl : UserControl
     {
+        private const string LanguagesDiscussionUri = "https://github.com/ikas-mc/mpv-winui-player/discussions/categories/languages";
+
         private bool _isLoadingLanguages;
 
         public LanguageSettingControl()
@@ -125,6 +127,20 @@ namespace mpv_winui.Modules.Language
             {
                 StorageFolder folder = await AppLanguageService.Instance.EnsureLanguagesFolderAsync();
                 await Launcher.LaunchFolderPathAsync(folder.Path);
+            }
+            catch (Exception ex)
+            {
+                OnException(ex);
+            }
+        }
+
+        private async void DownloadButton_Click(object sender, RoutedEventArgs e)
+        {
+            StatusText.Text = string.Empty;
+
+            try
+            {
+                await Launcher.LaunchUriAsync(new Uri(LanguagesDiscussionUri));
             }
             catch (Exception ex)
             {

@@ -11,7 +11,7 @@
 
     <Grid
         MinWidth="380"
-        ColumnSpacing="16"
+        ColumnSpacing="8"
         RowSpacing="8">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
@@ -25,13 +25,13 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <ComboBox
             x:Name="LanguageComboBox"
-            Grid.ColumnSpan="2"
+            Height="32"
             HorizontalAlignment="Stretch"
+            VerticalAlignment="Center"
             SelectionChanged="LanguageComboBox_SelectionChanged">
             <ComboBox.ItemTemplate>
                 <DataTemplate x:DataType="lang:LangInfo">
@@ -39,35 +39,60 @@
                 </DataTemplate>
             </ComboBox.ItemTemplate>
         </ComboBox>
-        <TextBlock
-            Grid.Row="1"
-            Grid.ColumnSpan="2"
-            Margin="0,0,0,4"
-            HorizontalAlignment="Right"
-            FontSize="12"
-            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-            Text="{x:Bind r:AppContext.AppLang.LanguageRestartRequired}" />
-
-        <TextBlock
-            Grid.Row="2"
-            Padding="2,0,0,0"
-            Text="{x:Bind r:AppContext.AppLang.LanguageReload}" />
         <Button
-            Grid.Row="2"
+            Grid.Row="0"
             Grid.Column="1"
-            Click="ReloadButton_Click">
+            Height="32"
+            VerticalAlignment="Center"
+            Click="ReloadButton_Click"
+            ToolTipService.ToolTip="{x:Bind r:AppContext.AppLang.LanguageReload}">
             <FontIcon
                 FontSize="16"
                 Glyph="&#xE72C;" />
         </Button>
 
         <TextBlock
+            Grid.Row="1"
+            Margin="2,0,0,0"
+            VerticalAlignment="Center"
+            Text="{x:Bind r:AppContext.AppLang.RestartRequired}" />
+        <Button
+            Grid.Row="1"
+            Grid.Column="1"
+            VerticalAlignment="Center"
+            Click="RestartButton_Click"
+            ToolTipService.ToolTip="{x:Bind r:AppContext.AppLang.RestartApp}">
+            <FontIcon
+                FontSize="16"
+                Glyph="&#xE7E8;" />
+        </Button>
+
+        <TextBlock
+            Grid.Row="2"
+            Margin="2,0,0,0"
+            VerticalAlignment="Center"
+            Text="{x:Bind r:AppContext.AppLang.DownloadOrShare}" />
+        <Button
+            Grid.Row="2"
+            Grid.Column="1"
+            Margin="0,2,0,0"
+            VerticalAlignment="Center"
+            Click="DownloadButton_Click"
+            Foreground="{ThemeResource SystemAccentColor}">
+            <FontIcon
+                FontSize="16"
+                Glyph="&#xEBD3;" />
+        </Button>
+
+        <TextBlock
             Grid.Row="3"
-            Padding="2,0,0,0"
+            Margin="2,0,0,0"
+            VerticalAlignment="Center"
             Text="{x:Bind r:AppContext.AppLang.LanguageExport}" />
         <Button
             Grid.Row="3"
             Grid.Column="1"
+            VerticalAlignment="Center"
             Click="ExportButton_Click">
             <FontIcon
                 FontSize="16"
@@ -76,11 +101,13 @@
 
         <TextBlock
             Grid.Row="4"
-            Padding="2,0,0,0"
+            Margin="2,0,0,0"
+            VerticalAlignment="Center"
             Text="{x:Bind r:AppContext.AppLang.LanguageImport}" />
         <Button
             Grid.Row="4"
             Grid.Column="1"
+            VerticalAlignment="Center"
             Click="ImportButton_Click">
             <FontIcon
                 FontSize="16"
@@ -89,11 +116,13 @@
 
         <TextBlock
             Grid.Row="5"
-            Padding="2,0,0,0"
+            Margin="2,0,0,0"
+            VerticalAlignment="Center"
             Text="{x:Bind r:AppContext.AppLang.LanguageOpenFolder}" />
         <Button
             Grid.Row="5"
             Grid.Column="1"
+            VerticalAlignment="Center"
             Click="OpenFolderButton_Click">
             <FontIcon
                 FontSize="16"
@@ -101,23 +130,11 @@
         </Button>
 
         <TextBlock
-            Grid.Row="6"
-            Padding="2,0,0,0"
-            Text="{x:Bind r:AppContext.AppLang.LanguageRestartApp}" />
-        <Button
-            Grid.Row="6"
-            Grid.Column="1"
-            Click="RestartButton_Click">
-            <FontIcon
-                FontSize="16"
-                Glyph="&#xE7E8;" />
-        </Button>
-
-        <TextBlock
             x:Name="StatusText"
-            Grid.Row="7"
+            Grid.Row="6"
             Grid.ColumnSpan="2"
-            Padding="2,0,0,0"
+            Margin="2,0,0,0"
+            VerticalAlignment="Center"
             Style="{StaticResource CaptionTextBlockStyle}"
             TextWrapping="Wrap" />
     </Grid>
