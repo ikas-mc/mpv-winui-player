@@ -150,6 +150,8 @@ namespace winrt::mpv_winrt::implementation
 
         winrt::Windows::Foundation::Collections::IVectorView<winrt::mpv_winrt::MpvMenuItem> GetMenu();
         winrt::Windows::Foundation::Collections::IVectorView<winrt::hstring> GetSubtitleExtensions();
+        winrt::Windows::Foundation::Collections::IVectorView<winrt::mpv_winrt::MpvInputBinding> GetInputBindings();
+        bool InputDefaultBindings();
         winrt::hstring Version();
 
         winrt::event_token FileStarted(winrt::mpv_winrt::FileStartedEventHandler const& handler);
@@ -206,6 +208,9 @@ namespace winrt::mpv_winrt::implementation
 
     private:
         static mpv_node* FindMapField(mpv_node* map, const char* key);
+        static std::string GetMapStringField(mpv_node* map, const char* key);
+        static int64_t GetMapInt64Field(mpv_node* map, const char* key, int64_t defaultValue = 0);
+        static bool GetMapFlagField(mpv_node* map, const char* key, bool defaultValue = false);
         winrt::Windows::Foundation::Collections::IVectorView<winrt::mpv_winrt::MpvTrack> GetTracks(const char* type);
         void CreateContext();
         void SetOption(std::string const& name, std::string const& value);

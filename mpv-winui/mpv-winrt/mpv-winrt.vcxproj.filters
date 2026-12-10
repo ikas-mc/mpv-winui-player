@@ -25,6 +25,7 @@
     <ClInclude Include="MpvAudioDevice.h" />
     <ClInclude Include="MpvProfile.h" />
     <ClInclude Include="MpvMenuItem.h" />
+    <ClInclude Include="MpvInputBinding.h" />
     <ClInclude Include="MpvTrack.h" />
     <ClInclude Include="PlaybackStateChangedEventArgs.h" />
     <ClInclude Include="VolumeChangedEventArgs.h" />
@@ -47,6 +48,7 @@
     <Midl Include="MpvAudioDevice.idl" />
     <Midl Include="MpvProfile.idl" />
     <Midl Include="MpvMenuItem.idl" />
+    <Midl Include="MpvInputBinding.idl" />
     <Midl Include="MpvTrack.idl" />
     <Midl Include="PlaybackStateChangedEventArgs.idl" />
     <Midl Include="VolumeChangedEventArgs.idl" />

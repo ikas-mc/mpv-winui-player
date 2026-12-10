@@ -1,6 +1,6 @@
-using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
+using mpv_winrt;
 using mpv_winui.Modules.Activation;
 using mpv_winui.Modules.AppModel;
 using mpv_winui.Modules.Common.Utils;
@@ -10,8 +10,10 @@ using mpv_winui.Modules.Menu.MenuEditor;
 using mpv_winui.Modules.MpvConf;
 using mpv_winui.Modules.Player;
 using mpv_winui.Modules.Settings;
+using mpv_winui.Modules.Shortcuts;
 using System;
 using System.Collections.Generic;
+using Windows.Graphics;
 
 namespace mpv_winui
 {
@@ -147,6 +149,11 @@ namespace mpv_winui
         public void OpenMediaInfoWindow(string? path)
         {
             _windowsManager.Open("mediainfo_" + HashUtil.ComputeMd5(path ?? string.Empty), () => new MediaInfoWindow(path), this, 0.8, 480, 320);
+        }
+
+        public void OpenShortcutPreviewWindow(MpvPlayer player)
+        {
+            _windowsManager.Open("shortcuts", () => new ShortcutPreviewWindow(player), this, 0.92, 1280, 720);
         }
 
         public void OpenMenuEditorWindow(string filePath, MenuType type)

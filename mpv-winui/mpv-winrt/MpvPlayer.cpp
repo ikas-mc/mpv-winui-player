@@ -5,6 +5,7 @@
 #include "MpvAudioDevice.h"
 #include "MpvChapter.h"
 #include "MpvEdition.h"
+#include "MpvInputBinding.h"
 #include "MpvMenuItem.h"
 #include "MpvPlaylistItem.h"
 #include "MpvProfile.h"
@@ -962,6 +963,11 @@ namespace winrt::mpv_winrt::implementation
         return GetFlagProperty("save-watch-history", false);
     }
 
+    bool MpvPlayer::InputDefaultBindings()
+    {
+        return GetFlagProperty("input-default-bindings", true);
+    }
+
     winrt::hstring MpvPlayer::CurrentPath()
     {
         return GetHStringProperty("path");
@@ -1748,6 +1754,36 @@ namespace winrt::mpv_winrt::implementation
         return nullptr;
     }
 
+    std::string MpvPlayer::GetMapStringField(mpv_node* map, const char* key)
+    {
+        mpv_node* field = FindMapField(map, key);
+        if (!field || field->format != MPV_FORMAT_STRING || !field->u.string)
+        {
+            return {};
+        }
+        return field->u.string;
+    }
+
+    int64_t MpvPlayer::GetMapInt64Field(mpv_node* map, const char* key, int64_t defaultValue)
+    {
+        mpv_node* field = FindMapField(map, key);
+        if (!field || field->format != MPV_FORMAT_INT64)
+        {
+            return defaultValue;
+        }
+        return field->u.int64;
+    }
+
+    bool MpvPlayer::GetMapFlagField(mpv_node* map, const char* key, bool defaultValue)
+    {
+        mpv_node* field = FindMapField(map, key);
+        if (!field || field->format != MPV_FORMAT_FLAG)
+        {
+            return defaultValue;
+        }
+        return field->u.flag != 0;
+    }
+
     winrt::Windows::Foundation::Collections::IVectorView<winrt::mpv_winrt::MpvTrack> MpvPlayer::GetTracks(const char* type)
     {
         auto tracks = winrt::single_threaded_vector<winrt::mpv_winrt::MpvTrack>();
@@ -2307,6 +2343,46 @@ namespace winrt::mpv_winrt::implementation
     winrt::hstring MpvPlayer::Version()
     {
         return GetHStringProperty("mpv-version");
+    }
+
+    winrt::Windows::Foundation::Collections::IVectorView<winrt::mpv_winrt::MpvInputBinding> MpvPlayer::GetInputBindings()
+    {
+        auto bindings = winrt::single_threaded_vector<winrt::mpv_winrt::MpvInputBinding>();
+        if (!m_mpv)
+        {
+            return bindings.GetView();
+        }
+
+        mpv_node node;
+        if (mpv_get_property(m_mpv, "input-bindings", MPV_FORMAT_NODE, &node) < 0)
+        {
+            return bindings.GetView();
+        }
+
+        if (node.format == MPV_FORMAT_NODE_ARRAY)
+        {
+            for (int i = 0; i < node.u.list->num; i++)
+            {
+                mpv_node* entry = &node.u.list->values[i];
+                if (entry->format != MPV_FORMAT_NODE_MAP)
+                {
+                    continue;
+                }
+
+                auto binding = winrt::make<implementation::MpvInputBinding>(
+                    winrt::to_hstring(GetMapStringField(entry, "key")),
+                    winrt::to_hstring(GetMapStringField(entry, "cmd")),
+                    GetMapFlagField(entry, "is_weak"),
+                    winrt::to_hstring(GetMapStringField(entry, "owner")),
+                    winrt::to_hstring(GetMapStringField(entry, "section")),
+                    winrt::to_hstring(GetMapStringField(entry, "comment")),
+                    static_cast<int32_t>(GetMapInt64Field(entry, "priority", -1)));
+                bindings.Append(binding);
+            }
+        }
+
+        mpv_free_node_contents(&node);
+        return bindings.GetView();
     }
 
     winrt::Windows::Foundation::Collections::IVectorView<winrt::mpv_winrt::MpvMenuItem> MpvPlayer::GetMenu()
