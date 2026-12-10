@@ -59,6 +59,8 @@ namespace mpv_winui.Modules.Language
         public string Command { get; set; } = "Command";
         public string Value { get; set; } = "Value";
         public string Key { get; set; } = "Key";
+        public string Modifiers { get; set; } = "Modifiers";
+        public string Default { get; set; } = "Default";
         public string Profile { get; set; } = "Profile";
         public string Group { get; set; } = "Group";
         public string All { get; set; } = "All";

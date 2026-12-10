@@ -1,0 +1,213 @@
+<Page
+    x:Class="mpv_winui.Modules.Shortcuts.ShortcutPreviewPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:kbd="using:mpv_winui.Modules.Keyboard"
+    xmlns:local="using:mpv_winui.Modules.Shortcuts"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:r="using:mpv_winui"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <Style
+            x:Key="ShortcutPanelStyle"
+            TargetType="Grid">
+            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+        <Style
+            x:Key="ShortcutPanelTitleStyle"
+            TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+
+        <Style
+            x:Key="ShortcutListItemStyle"
+            BasedOn="{StaticResource DefaultGridViewItemStyle}"
+            TargetType="GridViewItem">
+            <Setter Property="Margin" Value="0,0,0,8" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+
+        <DataTemplate
+            x:Key="ShortcutItemTemplate"
+            x:DataType="local:Shortcut">
+            <local:ShortcutItem Shortcut="{x:Bind}" />
+        </DataTemplate>
+    </Page.Resources>
+
+    <Grid
+        Margin="12,0,12,12"
+        ColumnSpacing="8"
+        RowSpacing="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="320" />
+            <ColumnDefinition Width="320" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="240" />
+        </Grid.RowDefinitions>
+
+        <StackPanel
+            Grid.Row="1"
+            Grid.Column="1"
+            Grid.ColumnSpan="2"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="16">
+            <CheckBox
+                x:Name="ShowNumpadCheckBox"
+                MinWidth="0"
+                Click="ShowNumpadCheckBox_Click"
+                Content="{x:Bind r:AppContext.AppLang.ShortcutsShowNumpad}"
+                IsChecked="True"
+                ToolTipService.ToolTip="{x:Bind r:AppContext.AppLang.ShortcutsShowNumpadHint}" />
+            <CheckBox
+                x:Name="BuiltInShortcutsCheckBox"
+                MinWidth="0"
+                Click="BuiltInShortcutsCheckBox_Click"
+                Content="{x:Bind r:AppContext.AppLang.ShortcutsBuiltIn}"
+                ToolTipService.ToolTip="{x:Bind r:AppContext.AppLang.ShortcutsBuiltInHint}" />
+            <CheckBox
+                x:Name="ExecuteOnClickCheckBox"
+                MinWidth="0"
+                Content="{x:Bind r:AppContext.AppLang.ShortcutsExecuteOnClick}"
+                ToolTipService.ToolTip="{x:Bind r:AppContext.AppLang.ShortcutsExecuteOnClickHint}" />
+            <Button
+                x:Name="ReloadButton"
+                VerticalAlignment="Center"
+                Click="ReloadButton_Click"
+                Content="{x:Bind r:AppContext.AppLang.Reload}" />
+        </StackPanel>
+
+        <Grid
+            Grid.Row="2"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            Style="{StaticResource ShortcutPanelStyle}">
+            <kbd:KeyboardControl
+                x:Name="Keyboard"
+                ActiveStateChanged="Keyboard_ActiveStateChanged"
+                KeyClicked="Keyboard_KeyClicked" />
+        </Grid>
+
+        <Grid
+            Grid.Row="3"
+            Grid.Column="0"
+            RowSpacing="8"
+            Style="{StaticResource ShortcutPanelStyle}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock
+                x:Name="SelectedKeyTitle"
+                Style="{StaticResource ShortcutPanelTitleStyle}" />
+            <ScrollViewer
+                Grid.Row="1"
+                HorizontalScrollBarVisibility="Disabled"
+                HorizontalScrollMode="Disabled"
+                VerticalScrollBarVisibility="Auto"
+                VerticalScrollMode="Auto">
+                <ItemsControl
+                    x:Name="SelectedShortcutsList"
+                    ItemTemplate="{StaticResource ShortcutItemTemplate}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Spacing="8" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+
+        <Grid
+            Grid.Row="3"
+            Grid.Column="1"
+            RowSpacing="8"
+            Style="{StaticResource ShortcutPanelStyle}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock
+                x:Name="MouseTitle"
+                Style="{StaticResource ShortcutPanelTitleStyle}"
+                Text="{x:Bind r:AppContext.AppLang.ShortcutsMouse}" />
+            <kbd:KeyboardControl
+                x:Name="Mouse"
+                Grid.Row="1"
+                KeyClicked="Mouse_KeyClicked" />
+        </Grid>
+
+        <Grid
+            Grid.Row="2"
+            Grid.RowSpan="2"
+            Grid.Column="2"
+            ColumnSpacing="8"
+            RowSpacing="12"
+            Style="{StaticResource ShortcutPanelStyle}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TextBlock
+                x:Name="ShortcutListTitle"
+                Grid.ColumnSpan="2"
+                Style="{StaticResource ShortcutPanelTitleStyle}" />
+
+            <TextBox
+                x:Name="SearchBox"
+                Grid.Row="1"
+                PlaceholderText="{x:Bind r:AppContext.AppLang.ShortcutsSearchPlaceholder}"
+                TextChanged="SearchBox_TextChanged" />
+            <ComboBox
+                x:Name="FilterComboBox"
+                Grid.Row="1"
+                Grid.Column="1"
+                MinWidth="120"
+                SelectionChanged="FilterComboBox_SelectionChanged">
+                <ComboBoxItem Content="{x:Bind r:AppContext.AppLang.All}" />
+                <ComboBoxItem Content="{x:Bind r:AppContext.AppLang.ShortcutsFilterMapped}" />
+                <ComboBoxItem Content="{x:Bind r:AppContext.AppLang.ShortcutsFilterUnmapped}" />
+            </ComboBox>
+
+            <GridView
+                x:Name="ShortcutList"
+                Grid.Row="2"
+                Grid.ColumnSpan="2"
+                Padding="0,0,12,0"
+                HorizontalAlignment="Stretch"
+                IsItemClickEnabled="True"
+                IsMultiSelectCheckBoxEnabled="False"
+                ItemClick="ShortcutList_ItemClick"
+                ItemContainerStyle="{ThemeResource ShortcutListItemStyle}"
+                ItemTemplate="{StaticResource ShortcutItemTemplate}"
+                SelectionMode="Single"
+                ShowsScrollingPlaceholders="True">
+                <GridView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ItemsStackPanel />
+                    </ItemsPanelTemplate>
+                </GridView.ItemsPanel>
+            </GridView>
+        </Grid>
+    </Grid>
+</Page>

@@ -229,6 +229,9 @@ namespace mpv_winui.Modules.Player
                             AppInstance.Restart(string.Empty);
                             break;
                         }
+                        case "shortcuts":
+                            ShowShortcutPreviewWindow();
+                            break;
                         case "about":
                             await ShowAboutDialogAsync();
                             break;
@@ -289,6 +292,14 @@ namespace mpv_winui.Modules.Player
             if (App.Window is MainWindow window)
             {
                 window.OpenMediaInfoWindow(_mediaPlayer?.CurrentPath);
+            }
+        }
+
+        private void ShowShortcutPreviewWindow()
+        {
+            if (App.Window is MainWindow window)
+            {
+                window.OpenShortcutPreviewWindow(_mediaPlayer);
             }
         }
 

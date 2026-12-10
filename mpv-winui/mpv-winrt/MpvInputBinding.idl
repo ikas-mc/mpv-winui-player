@@ -1,0 +1,13 @@
+namespace mpv_winrt
+{
+	runtimeclass MpvInputBinding
+	{
+		String Key { get; };
+		String Command { get; };
+		Boolean IsWeak { get; };
+		String Owner { get; };
+		String Section { get; };
+		String Comment { get; };
+		Int32 Priority { get; };
+	};
+}

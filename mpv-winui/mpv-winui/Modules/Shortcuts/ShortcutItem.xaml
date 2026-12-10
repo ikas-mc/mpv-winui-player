@@ -1,0 +1,116 @@
+<UserControl
+    x:Class="mpv_winui.Modules.Shortcuts.ShortcutItem"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:mpv_winui.Modules.Shortcuts"
+    xmlns:r="using:mpv_winui">
+    <Grid
+        ColumnSpacing="8"
+        RowSpacing="2">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border
+            MinWidth="56"
+            Padding="8,4"
+            VerticalAlignment="Center"
+            Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+            CornerRadius="4">
+            <TextBlock
+                FontFamily="Consolas"
+                FontSize="12"
+                FontWeight="Bold"
+                Text="{x:Bind Shortcut.MpvKey, Mode=OneWay}"
+                TextWrapping="Wrap" />
+        </Border>
+
+        <TextBlock
+            Grid.Column="1"
+            VerticalAlignment="Center"
+            FontFamily="Consolas"
+            FontWeight="SemiBold"
+            Text="{x:Bind Shortcut.Command, Mode=OneWay}"
+            TextWrapping="Wrap" />
+
+        <TextBlock
+            Grid.Row="1"
+            Grid.Column="1"
+            VerticalAlignment="Center"
+            FontSize="12"
+            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+            Text="{x:Bind local:ShortcutDisplay.Location(Shortcut), Mode=OneWay}"
+            TextWrapping="NoWrap" />
+
+        <TextBlock
+            Grid.Row="2"
+            Grid.Column="1"
+            VerticalAlignment="Center"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Text="{x:Bind Shortcut.Comment, Mode=OneWay}"
+            TextWrapping="Wrap"
+            Visibility="{x:Bind local:ShortcutDisplay.Visible(Shortcut.Comment), Mode=OneWay}" />
+
+        <StackPanel
+            Grid.Row="3"
+            Grid.Column="1"
+            Margin="0,4"
+            VerticalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="4">
+            <Border
+                Padding="2,0"
+                Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="2"
+                Visibility="{x:Bind local:ShortcutDisplay.Visible(Shortcut.Section), Mode=OneWay}">
+                <TextBlock
+                    FontSize="12"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="{x:Bind Shortcut.Section, Mode=OneWay}" />
+            </Border>
+            <Border
+                Padding="2,0"
+                Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="2"
+                Visibility="{x:Bind local:ShortcutDisplay.Visible(Shortcut.IsWeak), Mode=OneWay}">
+                <TextBlock
+                    FontSize="12"
+                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                    Text="{x:Bind r:AppContext.AppLang.ShortcutsWeak}" />
+            </Border>
+            <Border
+                Padding="2,0"
+                Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="2"
+                Visibility="{x:Bind local:ShortcutDisplay.Hidden(Shortcut.IsActive), Mode=OneWay}">
+                <TextBlock
+                    FontSize="12"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="{x:Bind r:AppContext.AppLang.ShortcutsInactive}" />
+            </Border>
+        </StackPanel>
+
+        <TextBlock
+            Grid.Row="4"
+            Grid.Column="1"
+            FontSize="11"
+            Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+            Text="{x:Bind Shortcut.Owner, Mode=OneWay}"
+            TextWrapping="Wrap"
+            Visibility="{x:Bind local:ShortcutDisplay.Visible(Shortcut.Owner), Mode=OneWay}" />
+    </Grid>
+</UserControl>

@@ -38,3 +38,4 @@ GetWindowPlacement
 SetWindowPlacement
 WINDOWPLACEMENT
 WINDOWPLACEMENT_FLAGS
+GetAsyncKeyState

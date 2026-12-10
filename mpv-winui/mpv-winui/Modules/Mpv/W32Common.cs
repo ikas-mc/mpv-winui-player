@@ -156,6 +156,11 @@ namespace mpv
                 keys[VK_CONTROL] = keys[VK_RCONTROL];
             }
 
+            return decode_key(vkey, scancode, keys);
+        }
+
+        public static int decode_key(uint vkey, uint scancode, Span<byte> keys)
+        {
             int c = to_unicode(vkey, scancode, keys);
 
             // Some shift states prevent ToUnicode from working or cause it to produce

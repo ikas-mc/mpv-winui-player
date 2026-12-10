@@ -7,6 +7,7 @@ import "MpvAudioDevice.idl";
 import "MpvProfile.idl";
 import "MpvMenuItem.idl";
 import "MpvTrack.idl";
+import "MpvInputBinding.idl";
 import "PlaybackStateChangedEventArgs.idl";
 import "VolumeChangedEventArgs.idl";
 import "PositionChangedEventArgs.idl";
@@ -81,6 +82,7 @@ namespace mpv_winrt
 		String GetWatchHistoryPath();
 		String WatchLaterFolderPath { get; };
 		Boolean IsWatchHistorySaved { get; };
+		Boolean InputDefaultBindings { get; };
 		String CurrentPath { get; };
 
 		Double Volume;
@@ -137,6 +139,7 @@ namespace mpv_winrt
 
 		Windows.Foundation.Collections.IVectorView<MpvMenuItem> GetMenu();
 		Windows.Foundation.Collections.IVectorView<String> GetSubtitleExtensions();
+		Windows.Foundation.Collections.IVectorView<MpvInputBinding> GetInputBindings();
 		String Version { get; };
 
 		event FileStartedEventHandler FileStarted;

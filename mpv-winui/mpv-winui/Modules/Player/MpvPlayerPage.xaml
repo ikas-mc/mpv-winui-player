@@ -317,6 +317,11 @@
                 <MenuFlyoutSeparator />
                 <MenuFlyoutItem
                     Click="MenuFlyoutItem_Click"
+                    Tag="shortcuts"
+                    Text="{x:Bind r:AppContext.AppLang.Shortcuts}" />
+                <MenuFlyoutSeparator />
+                <MenuFlyoutItem
+                    Click="MenuFlyoutItem_Click"
                     Tag="import-conf-data"
                     Text="{x:Bind r:AppContext.AppLang.ImportData}" />
             </MenuBarItem>
