@@ -1,6 +1,7 @@
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using mpv_winui.Modules.Common.Utils;
+using System;
 using WinRT;
 
 namespace mpv_winui.Modules.Common.View
@@ -14,18 +15,54 @@ namespace mpv_winui.Modules.Common.View
                 Win32WindowHelper.ShowAndForegroundWindow(window);
             }
 
-            public void SetWindowMinSize(double widthPx, double heightPx)
+            public void SetWindowMinSize(int minWidth, int minHeight)
             {
-                if (window.Content.XamlRoot is XamlRoot root && window.AppWindow.Presenter.Kind == AppWindowPresenterKind.Overlapped)
+                if (minWidth <= 0 || minHeight <= 0)
                 {
-                    var overlappedPresenter = window.AppWindow.Presenter.As<OverlappedPresenter>();
-                    if (overlappedPresenter != null)
-                    {
-                        var scale = root.RasterizationScale > 0 ? root.RasterizationScale : 1;
-                        overlappedPresenter.PreferredMinimumWidth = (int)(widthPx * scale);
-                        overlappedPresenter.PreferredMinimumHeight = (int)(heightPx * scale);
-                    }
+                    return;
                 }
+
+                if (window.AppWindow.Presenter.Kind != AppWindowPresenterKind.Overlapped)
+                {
+                    return;
+                }
+
+                var overlappedPresenter = window.AppWindow.Presenter.As<OverlappedPresenter>();
+                if (overlappedPresenter == null)
+                {
+                    return;
+                }
+
+                var scale = Win32WindowHelper.GetWindowScale(window);
+                if (scale <= 0)
+                {
+                    scale = 1;
+                }
+
+                overlappedPresenter.PreferredMinimumWidth = (int)Math.Round(minWidth * scale);
+                overlappedPresenter.PreferredMinimumHeight = (int)Math.Round(minHeight * scale);
+            }
+
+            public void SetWindowMinSizeRaw(int minWidth, int minHeight)
+            {
+                if (minWidth <= 0 || minHeight <= 0)
+                {
+                    return;
+                }
+
+                if (window.AppWindow.Presenter.Kind != AppWindowPresenterKind.Overlapped)
+                {
+                    return;
+                }
+
+                var overlappedPresenter = window.AppWindow.Presenter.As<OverlappedPresenter>();
+                if (overlappedPresenter == null)
+                {
+                    return;
+                }
+
+                overlappedPresenter.PreferredMinimumWidth = minWidth;
+                overlappedPresenter.PreferredMinimumHeight = minHeight;
             }
         }
     }

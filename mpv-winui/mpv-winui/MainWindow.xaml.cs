@@ -1,3 +1,4 @@
+using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
 using mpv_winrt;
@@ -13,7 +14,6 @@ using mpv_winui.Modules.Settings;
 using mpv_winui.Modules.Shortcuts;
 using System;
 using System.Collections.Generic;
-using Windows.Graphics;
 
 namespace mpv_winui
 {
@@ -138,22 +138,43 @@ namespace mpv_winui
 
         public void OpenSettingWindow()
         {
-            _windowsManager.Open("settings", () => new SettingsWindow(), this, 0.8, 320, 200);
+            _windowsManager.Open("settings", () => new SettingsWindow(), this, 0.9, 480, 320);
         }
 
         public void OpenMpvConfigWindow()
         {
-            _windowsManager.Open("mpvconf", () => new MpvConfEditorWindow(), this, 0.8, 480, 320);
+            _windowsManager.Open("mpvconf", () => new MpvConfEditorWindow(), this, 0.9, 480, 320);
         }
 
         public void OpenMediaInfoWindow(string? path)
         {
-            _windowsManager.Open("mediainfo_" + HashUtil.ComputeMd5(path ?? string.Empty), () => new MediaInfoWindow(path), this, 0.8, 480, 320);
+            _windowsManager.Open("mediainfo_" + HashUtil.ComputeMd5(path ?? string.Empty), () => new MediaInfoWindow(path), this, 0.9, 480, 320);
         }
 
         public void OpenShortcutPreviewWindow(MpvPlayer player)
         {
-            _windowsManager.Open("shortcuts", () => new ShortcutPreviewWindow(player), this, 0.92, 1280, 720);
+            _windowsManager.Open("shortcuts", () => new ShortcutPreviewWindow(player), window =>
+            {
+                const int recommendedWidth = 1600;
+                const int recommendedHeight = 800;
+
+                var workArea = DisplayArea.GetFromWindowId(window.AppWindow.Id, DisplayAreaFallback.Primary).WorkArea;
+                double scale = Win32WindowHelper.GetWindowScale(window);
+
+                int width = (int)(recommendedWidth * scale);
+                int height = (int)(recommendedHeight * scale);
+
+                if (width > workArea.Width || height > workArea.Height)
+                {
+                    width = workArea.Width;
+                    height = workArea.Height;
+                }
+
+                int x = workArea.X + ((workArea.Width - width) / 2);
+                int y = workArea.Y + ((workArea.Height - height) / 2);
+
+                return (x, y, width, height);
+            }, 480, 320);
         }
 
         public void OpenMenuEditorWindow(string filePath, MenuType type)
