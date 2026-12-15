@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="mpv_winui.Modules.Common.View.Controls.TitleBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Grid
+        Height="32"
+        ColumnSpacing="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="4" />
+            <ColumnDefinition Width="20" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Image
+            Grid.Column="1"
+            Width="16"
+            Height="16"
+            VerticalAlignment="Center">
+            <Image.Source>
+                <BitmapImage UriSource="{x:Bind IconUrl, Mode=OneWay}" />
+            </Image.Source>
+        </Image>
+        <TextBlock
+            Grid.Column="2"
+            Margin="0,0,0,2"
+            VerticalAlignment="Center"
+            FontSize="12"
+            Text="{x:Bind Title, Mode=OneWay}" />
+    </Grid>
+</UserControl>

@@ -5,8 +5,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:basewin="using:mpv_winui.Modules.Common.View"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:local="using:mpv_winui"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:mcc="using:mpv_winui.Modules.Common.View.Controls"
     mc:Ignorable="d">
 
     <Grid x:Name="Body">
@@ -17,19 +17,14 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TitleBar x:Name="ShellTitleBar">
-            <TitleBar.IconSource>
-                <BitmapIconSource
-                    ShowAsMonochrome="False"
-                    UriSource="App.ico" />
-            </TitleBar.IconSource>
-        </TitleBar>
+        <mcc:TitleBar
+            x:Name="ShellTitleBar"
+            IconUrl="ms-appx:///App.ico" />
 
         <Frame
             x:Name="ShellFrame"
             Grid.Row="1"
             Grid.RowSpan="1" />
-
     </Grid>
 
 </basewin:BaseWindow>
