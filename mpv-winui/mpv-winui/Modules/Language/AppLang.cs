@@ -8,7 +8,7 @@ namespace mpv_winui.Modules.Language
         public string AppName { get; } = "mpvw";
 
         [JsonIgnore]
-        public string AppVersion { get; } = "1.2";
+        public string AppVersion { get; } = "1.3";
 
         public string Ok { get; set; } = "OK";
         public string Cancel { get; set; } = "Cancel";
