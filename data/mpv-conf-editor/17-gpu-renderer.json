@@ -62,6 +62,15 @@
     "values": [
       {
         "type": "bool"
+      },
+      {
+        "type": "string",
+        "enum": [
+          {
+            "value": "motion",
+            "desc": "the missing frames are interpolated along the motion estimated between two video frames instead"
+          }
+        ]
       }
     ]
   },
