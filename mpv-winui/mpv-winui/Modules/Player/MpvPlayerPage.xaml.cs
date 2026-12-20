@@ -11,6 +11,7 @@ using NLog;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Windows.System;
 
 namespace mpv_winui.Modules.Player
 {
@@ -174,6 +175,20 @@ namespace mpv_winui.Modules.Player
 
         protected override void OnNavigatingFrom(NavigatingCancelEventArgs e)
         {
+        }
+
+        private void Page_PreviewKeyDownOrUp(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
+        {
+            var key = e.OriginalKey;
+            e.Handled = key switch
+            {
+                VirtualKey.Left => true,
+                VirtualKey.Right => true,
+                VirtualKey.Up => true,
+                VirtualKey.Down => true,
+                VirtualKey.Space => true,
+                _ => false
+            };
         }
 
         void IParameterRefreshSupportView.OnRefresh(object? parameter)

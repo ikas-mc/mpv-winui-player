@@ -10,6 +10,8 @@
     xmlns:pc="using:mpv_winui.Modules.Player.PlayerControl"
     xmlns:preview="using:mpv_winui.Modules.Player.BuiltInPreview"
     xmlns:r="using:mpv_winui"
+    PreviewKeyDown="Page_PreviewKeyDownOrUp"
+    PreviewKeyUp="Page_PreviewKeyDownOrUp"
     mc:Ignorable="d">
     <Page.Resources>
         <MenuFlyout
